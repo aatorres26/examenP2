@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutas de entrega</title>
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="navbar navbar-dark barra py-3">
+  <div class="container">
+    <span class="navbar-brand fw-semibold">Rutas</span>
+    <nav class="nav ms-auto">
+      <a class="nav-link active" aria-current="page" id="nav1" href="#registro">Registro</a>
+      <a class="nav-link" id="nav2" href="#calcular">Calcular ruta</a>
+    </nav>
+  </div>
+</header>
+<main class="container py-3">
+  <!-- PANTALLA 1: registro -->
+  <div id="pantalla1">
+    <section class="panel card card-body mb-3">
+      <h2>Nueva ruta</h2>
+      <form id="formNodo" novalidate>
+        <div class="row mb-3 align-items-center">
+          <label for="nombre" class="col-form-label col-sm-6">Nombre de la nueva dirección:</label>
+          <div class="col-sm-6"><input class="form-control" id="nombre" maxlength="40"></div>
+        </div>
+        <div class="row mb-3 align-items-center">
+          <label for="vecino" class="col-form-label col-sm-6">¿Hacia qué ciudad conectará? (opcional)</label>
+          <div class="col-sm-6"><select class="form-select" id="vecino"></select></div>
+        </div>
+        <div class="row mb-3 align-items-center">
+          <label for="distNueva" class="col-form-label col-sm-6">Distancia a esa ciudad (km):</label>
+          <div class="col-sm-6"><input class="form-control" id="distNueva" type="number" min="0" step="any"></div>
+        </div>
+        <button class="btn btn-primary">Guardar dirección</button>
+        <p class="msg text-success" id="msgNodo" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel card card-body mb-3">
+      <h3>Agregar otra conexión</h3>
+      <p id="aviso">Registra al menos 2 direcciones para crear conexiones.</p>
+      <form id="formConexion" novalidate>
+        <div class="row mb-3 align-items-center">
+          <label for="origen" class="col-form-label col-sm-6">Ciudad de origen:</label>
+          <div class="col-sm-6"><select class="form-select" id="origen"></select></div>
+        </div>
+        <div class="row mb-3 align-items-center">
+          <label for="destino" class="col-form-label col-sm-6">Ciudad de destino:</label>
+          <div class="col-sm-6"><select class="form-select" id="destino"></select></div>
+        </div>
+        <div class="row mb-3 align-items-center">
+          <label for="distancia" class="col-form-label col-sm-6">Distancia (km):</label>
+          <div class="col-sm-6"><input class="form-control" id="distancia" type="number" min="0" step="any"></div>
+        </div>
+        <button id="btnConexion" class="btn btn-primary">Agregar otra conexión</button>
+        <button type="button" class="btn btn-warning" id="btnActualizar" hidden>Actualizar distancia</button>
+        <p class="msg text-success" id="msgConexion" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel card card-body mb-3 row flex-row g-3 mx-0">
+      <div class="col-md-5"><h3>Ciudades</h3><div class="table-responsive"><table id="tablaNodos" class="table align-middle"></table></div></div>
+      <div class="col-md-7"><h3>Conexiones</h3><div class="table-responsive"><table id="tablaConexiones" class="table align-middle conexiones"></table></div></div>
+    </section>
+  </div>
+
+  <!-- PANTALLA 2: cálculo -->
+  <div id="pantalla2" hidden>
+    <section class="panel card card-body mb-3">
+      <h2>Calcular ruta</h2>
+      <div class="row g-4">
+        <form id="formRuta" class="col-md-6" novalidate>
+          <div class="row mb-3 align-items-center">
+          <label for="inicio" class="col-form-label col-12">Comienzo de ruta:</label>
+          <div class="col-12"><select class="form-select" id="inicio"></select></div>
+        </div>
+          <div class="row mb-3 align-items-center">
+          <label for="fin" class="col-form-label col-12">Destino:</label>
+          <div class="col-12"><select class="form-select" id="fin"></select></div>
+        </div>
+          <button class="btn btn-primary">Calcular mejor ruta</button>
+          <p class="msg text-danger" id="msgRuta" role="alert"></p>
+        </form>
+        <div class="col-md-6"><h3>Lista de ciudades</h3><ul id="lista" class="list-group"></ul></div>
+      </div>
+      <div class="border-top border-2 border-primary mt-3 pt-3" aria-live="polite">
+        <p><strong>Ruta directa:</strong> <span id="directa">—</span></p>
+        <p><strong>Mejor ruta:</strong> <span id="mejor">—</span></p>
+      </div>
+    </section>
+    <section class="panel card card-body mb-3">
+      <h3>Direcciones ya ingresadas</h3>
+      <div class="table-responsive"><table id="tablaIngresadas" class="table align-middle conexiones"></table></div>
+    </section>
+  </div>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

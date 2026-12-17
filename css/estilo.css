@@ -1,0 +1,11 @@
+/* Ajustes propios sobre Bootstrap: papel cuadriculado y tinta azul del boceto */
+body {
+  background-image: linear-gradient(#dbe6f4 1px, transparent 1px),
+    linear-gradient(90deg, #dbe6f4 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+main { max-width: 860px; }
+h1, h2, h3 { color: #1f3f8f; }
+h2, h3 { font-size: 1.4rem; }
+.panel { border: 2px solid #1f3f8f; border-radius: 2px; }
+.msg { min-height: 1.5em; margin: .5rem 0 0; font-weight: 600; }
